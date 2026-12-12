@@ -34,7 +34,7 @@
         <div class="mic-orb" id="micOrb" onclick="toggleListening()">
             <span id="micIcon">🎙️</span>
         </div>
-        <div class="status-text" id="statusText">টপ করুন বা "তানিয়া" বলুন...</div>
+        <div class="status-text" id="statusText">ট্যাপ করুন বা "তানিয়া" বলুন...</div>
     </div>
 
     <div class="console-box" id="consoleBox">
@@ -73,7 +73,7 @@
                 })
                 .catch(err => {
                     console.error(err);
-                    alert("দয়া করে ব্রাউজার সেটিংস থেকে মাইক্রোফোন পারমিশন অন করুন!");
+                    alert("দয়া করে ব্রাউজার বা অ্যাপ সেটিংস থেকে মাইক্রোফোন পারমিশন অন করুন!");
                     logMessage("পারমিশন ফেইল করেছে: " + err.message);
                 });
         }
@@ -105,10 +105,12 @@
                 let command = transcript.trim().toLowerCase();
                 logMessage("শোনা গেছে: " + command);
 
-                if (command.includes('তানিয়া') || command.includes('jarvis')) {
-                    taniyaSpeak("হ্যাঁ বস মাইনুদ্দিন, বলুন কী করব?");
-                } else if (command.includes('টর্চ অন')) {
+                if (command.includes('তানিয়া') || command.includes('jarvis') || command.includes('tania')) {
+                    taniyaSpeak("হ্যাঁ বস মাইনুদ্দিন, বলুন কী করতে হবে?");
+                } else if (command.includes('টর্চ অন করো')) {
                     taniyaSpeak("টর্চ অন করা হচ্ছে বস।");
+                } else if (command.includes('কল করো')) {
+                    taniyaSpeak("কাকে কল করব বস?");
                 }
             };
 
@@ -141,6 +143,11 @@
                 logMessage("লিসেনিং বন্ধ করা হয়েছে।");
             }
         }
+
+        // অটো স্টার্ট ট্রাই
+        window.onload = () => {
+            logMessage("অ্যাপ লোড হয়েছে। মাইক্রোফোন পারমিশনের জন্য ট্যাপ করুন।");
+        };
     </script>
 </body>
 </html>
